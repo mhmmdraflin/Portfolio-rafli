@@ -194,7 +194,7 @@ export default function HomePage({ onOpenCV }) {
                             {profile.role}
                         </motion.p>
                         <p className="text-sm md:text-base text-[#86868B] flex items-center justify-start gap-1 font-medium">
-                            <span className="material-symbols-outlined text-[16px] md:text-[18px] text-red-500">location_on</span> Kutai Kartanegara, Kalimantan Timur, Indonesia
+                            <span className="material-symbols-outlined text-[16px] md:text-[18px] text-red-500">location_on</span> {t.home.location}
                         </p>
                     </div>
 
@@ -242,9 +242,9 @@ export default function HomePage({ onOpenCV }) {
                     <div className="flex-1 flex flex-col justify-center space-y-8 z-20 order-2 md:order-1">
                         <h2 className="text-3xl md:text-4xl font-extrabold text-[#1D1D1F] dark:text-white tracking-tight">{t.home.aboutMeHeading}</h2>
                         <div className="text-[#333333] dark:text-gray-300 text-sm md:text-base leading-relaxed space-y-4 font-medium max-w-2xl">
-                            <p>
-                                {t.home.aboutMeBody}
-                            </p>
+                            {t.home.aboutMeBody.split('\n\n').map((paragraph, idx) => (
+                                <p key={idx}>{paragraph}</p>
+                            ))}
                         </div>
                         
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-6 pt-4 border-t border-gray-200 dark:border-white/10">

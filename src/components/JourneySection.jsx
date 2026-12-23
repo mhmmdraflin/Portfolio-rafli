@@ -76,7 +76,13 @@ function JourneyModal({ item, isOpen, onClose, t, lang }) {
                             {lang === 'id' ? item.period_id : item.period_en}
                         </span>
                         {item.is_current && (
-                            <span className="text-[#007AFF] text-[10px] uppercase font-bold bg-blue-50 px-2 py-1 rounded-full border border-blue-100">{t.journey.current}</span>
+                            <span className="current-badge-live inline-flex items-center gap-1.5 text-emerald-700 text-[10px] uppercase font-extrabold tracking-wider bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 px-2.5 py-1 rounded-full border border-emerald-300/80">
+                                <span className="relative flex h-2 w-2">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                </span>
+                                {t.journey.current}
+                            </span>
                         )}
                     </div>
                 </div>
@@ -131,12 +137,18 @@ function TimelineItem({ item, onClick, t, lang }) {
         <div onClick={() => onClick(item)} className="group timeline-item relative flex flex-col md:flex-row gap-3 md:gap-8 mb-8 md:mb-6 pl-8 md:pl-0">
 
             <div className="md:w-28 md:text-right pt-2 md:pt-4 flex-shrink-0">
-                <span className={`inline-block py-1 px-3 rounded-full border shadow-sm text-[10px] md:text-xs font-semibold font-mono ${item.periodStyle || 'bg-white dark:bg-[#1A1A24] border-gray-200/80 dark:border-white/10 text-[#86868B] dark:text-white group-hover:bg-[#007AFF]/5 dark:group-hover:bg-[#007AFF]/20 group-hover:border-[#007AFF]/20 group-hover:text-[#007AFF] dark:group-hover:text-white transition-all duration-300'}`}>
+                <span className={`inline-block py-1 px-3 rounded-full border shadow-sm text-[10px] md:text-xs font-semibold font-mono transition-all duration-300 ${item.is_current
+                    ? 'bg-[#007AFF]/10 dark:bg-[#007AFF]/20 border-[#007AFF]/35 dark:border-[#47A1FF]/40 text-[#007AFF] dark:text-[#66B2FF] shadow-blue-500/10'
+                    : (item.periodStyle || 'bg-white dark:bg-[#1A1A24] border-gray-200/80 dark:border-white/10 text-[#86868B] dark:text-white group-hover:bg-[#007AFF]/5 dark:group-hover:bg-[#007AFF]/20 group-hover:border-[#007AFF]/20 group-hover:text-[#007AFF] dark:group-hover:text-white')
+                }`}>
                     {lang === 'id' ? item.period_id : item.period_en}
                 </span>
             </div>
 
-            <div className="flex-1 timeline-card rounded-2xl p-4 md:p-5 hover:shadow-md active:scale-[0.98] active:bg-blue-50/30 dark:active:bg-blue-900/30 transition-all duration-200 cursor-pointer border border-gray-100/50 dark:border-white/10 bg-white/50 dark:bg-white/5 md:bg-transparent md:dark:bg-transparent md:border-transparent md:dark:border-transparent">
+            <div className={`flex-1 timeline-card rounded-2xl p-4 md:p-5 hover:shadow-md active:scale-[0.98] active:bg-blue-50/30 dark:active:bg-blue-900/30 transition-all duration-200 cursor-pointer border ${item.is_current
+                ? 'border-[#007AFF]/25 dark:border-[#47A1FF]/30 bg-gradient-to-br from-blue-50/50 via-white/70 to-emerald-50/30 dark:from-[#007AFF]/10 dark:via-white/5 dark:to-emerald-500/10 shadow-sm'
+                : 'border-gray-100/50 dark:border-white/10 bg-white/50 dark:bg-white/5 md:bg-transparent md:dark:bg-transparent md:border-transparent md:dark:border-transparent'
+            }`}>
                 <div className="flex items-start gap-3 md:gap-4">
                     {/* Logo */}
                     {logoSrc && (
@@ -153,7 +165,13 @@ function TimelineItem({ item, onClick, t, lang }) {
                         <div className="flex flex-wrap items-center gap-2 mb-2 text-xs md:text-sm font-medium text-[#86868B] dark:text-white">
                             <span className="text-[#1D1D1F]/80 dark:text-white">{item.organization}</span>
                             {item.is_current ? (
-                                <span className="text-[#007AFF] text-[9px] uppercase font-bold bg-blue-50 px-1.5 py-0.5 rounded-full border border-blue-100 flex-shrink-0">{t.journey.current}</span>
+                                <span className="current-badge-live inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300 text-[10px] uppercase font-extrabold tracking-wider bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 dark:from-emerald-500/20 dark:via-teal-500/20 dark:to-[#007AFF]/20 px-2.5 py-0.5 rounded-full border border-emerald-300/80 dark:border-emerald-400/40 flex-shrink-0">
+                                    <span className="relative flex h-2 w-2">
+                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500 dark:bg-emerald-400"></span>
+                                    </span>
+                                    {t.journey.current}
+                                </span>
                             ) : null}
                         </div>
 
