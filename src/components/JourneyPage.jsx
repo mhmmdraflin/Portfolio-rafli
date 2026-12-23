@@ -16,6 +16,19 @@ const timelineData = {
     ],
     experience: [
         {
+            id: 'exp-0',
+            title: 'Fullstack Developer (Magang)',
+            organization: 'Balai Keselamatan dan Kesehatan Kerja Samarinda',
+            icon: 'work',
+            period: '2026 — Sekarang',
+            isCurrent: true,
+            highlight: 'MagangHub — Batch 3B, Angkatan 2 (2026)',
+            description: '• Menjalani program magang melalui MagangHub Kemnaker (Batch 3B, Angkatan 2 Tahun 2026) sebagai Fullstack Developer di Balai Keselamatan dan Kesehatan Kerja (K3) Samarinda.\n• Merancang, mengembangkan, dan memelihara aplikasi web fullstack (frontend, backend, dan integrasi database) untuk mendukung operasional serta layanan digitalisasi instansi.',
+            dotColor: 'border-[#007AFF]',
+            periodStyle: 'bg-[#007AFF]/5 border-[#007AFF]/20 text-[#007AFF]',
+            tags: ['Fullstack', 'Web Development', 'Internship', 'MagangHub'],
+        },
+        {
             id: 'exp-3',
             title: 'Laboratory Teaching Assistant Advanced Database',
             organization: 'STIKI Malang',

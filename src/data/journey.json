@@ -42,6 +42,27 @@
     ],
     "experience": [
         {
+            "id": 10,
+            "type": "experience",
+            "title_en": "Fullstack Developer (Intern)",
+            "title_id": "Fullstack Developer (Magang)",
+            "organization": "Balai Keselamatan dan Kesehatan Kerja Samarinda",
+            "period_en": "2026 — Present",
+            "period_id": "2026 — Sekarang",
+            "is_current": true,
+            "description_en": "• Participating in the MagangHub Kemnaker internship program (Batch 3B, Cohort 2, 2026) as a Fullstack Developer at Balai Keselamatan dan Kesehatan Kerja (K3) Samarinda.\n• Designing, developing, and maintaining fullstack web applications (frontend, backend, and database integration) to support operational workflows and digital services.",
+            "description_id": "• Menjalani program magang melalui MagangHub Kemnaker (Batch 3B, Angkatan 2 Tahun 2026) sebagai Fullstack Developer di Balai Keselamatan dan Kesehatan Kerja (K3) Samarinda.\n• Merancang, mengembangkan, dan memelihara aplikasi web fullstack (frontend, backend, dan integrasi database) untuk mendukung operasional serta layanan digitalisasi instansi.",
+            "association_en": "MagangHub Kemnaker — Batch 3B, Cohort 2 (2026)",
+            "association_id": "MagangHub Kemnaker — Batch 3B, Angkatan 2 Tahun 2026",
+            "logo_url": "balai-k3-samarinda.png",
+            "tags": [
+                "Fullstack",
+                "Web Development",
+                "Internship",
+                "MagangHub"
+            ]
+        },
+        {
             "id": 4,
             "type": "experience",
             "title_en": "Laboratory Teaching Assistant Advanced Database",
